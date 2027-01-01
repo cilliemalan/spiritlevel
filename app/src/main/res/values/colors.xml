@@ -1,0 +1,7 @@
+<resources>
+    <color name="background">#0B0D0C</color>
+    <color name="guide">#CCFFFFFF</color>
+    <color name="guide_faint">#55FFFFFF</color>
+    <color name="bubble">#B7E4A0</color>
+    <color name="level">#4ADE80</color>
+</resources>
