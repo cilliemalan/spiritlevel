@@ -15,6 +15,7 @@ class MainActivity : Activity(), SensorEventListener {
 
     private val gravity = FloatArray(3)
     private var lastTimestamp = 0L
+    private var tilt: Tilt? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,7 +55,11 @@ class MainActivity : Activity(), SensorEventListener {
         for (i in 0..2) {
             gravity[i] += alpha * (event.values[i] - gravity[i])
         }
-        levelView.tilt = Tilt.fromGravity(gravity[0], gravity[1], gravity[2])
+        // The previous result is passed back in: the mode and the readout's
+        // rotation are sticky relative to it.
+        val next = Tilt.fromGravity(gravity[0], gravity[1], gravity[2], tilt)
+        tilt = next
+        levelView.tilt = next
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
